@@ -1,47 +1,444 @@
 {
   "info": {
+    "_postman_id": "0aa75518-1065-43a6-b94d-825369b8b125",
     "name": "SUSFast",
-    "_postman_id": "susfast-collection-001",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16559290",
+    "_collection_link": "https://warped-rocket-536452.postman.co/workspace/Renner~67293be7-8036-4b35-a92c-5b5bde659eb7/collection/16559290-0aa75518-1065-43a6-b94d-825369b8b125?action=share&source=collection_link&creator=16559290"
   },
   "item": [
     {
-      "name": "Auth - Login",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/auth/login",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"username\": \"patient\", \"password\": \"123456\"}"
+      "name": "Pacientes",
+      "item": [
+        {
+          "name": "Cadastrar Patients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vinicius Soares Chaves\",\n  \"cpf\": \"43032817862\",\n  \"email\": \"vinicius.chaves@microcamp.com.br\",\n  \"birthDate\": \"2000-04-28\",\n  \"phone\": \"19987522018\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/patients",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "patients"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Patients",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/patients",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "patients"
+              ]
+            }
+          },
+          "response": []
         }
-      }
+      ]
     },
     {
-      "name": "Triagem - Criar ticket",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+      "name": "Login",
+      "item": [
+        {
+          "name": "Auth - Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"patient\", \"password\": \"123456\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
           },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/triage/tickets",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"patientId\": 1, \"preferredFacilityId\": 1, \"symptoms\": {\"chestPain\": false, \"shortnessOfBreath\": false, \"fever\": 38.5, \"pregnant\": false, \"age\": 24, \"comorbidities\": [\"diabetes\"], \"headache\": true}}"
+          "response": []
         }
-      }
+      ]
+    },
+    {
+      "name": "Units",
+      "item": [
+        {
+          "name": "Criar Unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"UBS Vila Horizonte\",\n    \"cnpj\": \"12.345.678/0001-99\",\n    \"city\": \"Americana\",\n    \"uf\": \"SP\",\n    \"telemedicine\": true\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/units",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "units"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar unidades",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "triage",
+      "item": [
+        {
+          "name": "Triagem - Criar ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"patientId\": 1, \"preferredFacilityId\": 1, \"symptoms\": {\"chestPain\": false, \"shortnessOfBreath\": false, \"fever\": 38.5, \"pregnant\": false, \"age\": 24, \"comorbidities\": [\"diabetes\"], \"headache\": true}}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/triage/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "triage",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profissionals",
+      "item": [
+        {
+          "name": "professionals/slots",
+          "item": [
+            {
+              "name": "Cadastrar disponibilidade",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"facilityId\": 1,\n    \"slots\": [\n        {\n            \"start\": \"2025-09-30T14:00:00-03:00\",\n            \"end\": \"2025-09-30T14:20:00-03:00\"\n        },\n        {\n            \"start\": \"2025-09-30T14:20:00-03:00\",\n            \"end\": \"2025-09-30T14:40:00-03:00\"\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/professionals/4/slots",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "professionals",
+                    "4",
+                    "slots"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar disponibilidade",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8080/professionals/4/slots/availability?start=2025-09-30T00:00:00Z&end=2025-09-30T23:59:59Z",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "professionals",
+                    "4",
+                    "slots",
+                    "availability"
+                  ],
+                  "query": [
+                    {
+                      "key": "start",
+                      "value": "2025-09-30T00:00:00Z"
+                    },
+                    {
+                      "key": "end",
+                      "value": "2025-09-30T23:59:59Z"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Criar profissional",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Dra. Ana Souza\",\n    \"specialty\": \"Clínico Geral\",\n    \"crmCns\": \"CRM-SP 123456\",\n    \"facilityId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/professionals",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "professionals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar profissionais",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXRpZW50IiwiaWF0IjoxNzU5MTk5ODY1LCJleHAiOjE3NTkyODYyNjUsInJvbGUiOiJQQVRJRU5UIiwicGF0aWVudElkIjoxfQ.1j6tI7cI8VLwaCdN0Lku508ejc5chde5T9wYl_hTA94"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/professionals",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "professionals"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "facility",
+      "item": [
+        {
+          "name": "Criar Facility",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"UBS Vila Horizonte\",\n  \"cnes\":\"1234567\",\n  \"address\":\"Rua das Flores, 123\",\n  \"city\":\"Americana\",\n  \"uf\":\"SP\",\n  \"latitude\":-22.7371,\n  \"longitude\":-47.3336\n }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/facilities",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "facilities"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "appointmets",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
     },
     {
       "name": "Fila - Listar (paginação)",
@@ -53,8 +450,35 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/queue?facilityId=1&status=WAITING&page=0&size=10"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/queue?facilityId=1&status=WAITING&page=0&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "queue"
+          ],
+          "query": [
+            {
+              "key": "facilityId",
+              "value": "1"
+            },
+            {
+              "key": "status",
+              "value": "WAITING"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "Agenda - Disponibilidade (paginação)",
@@ -66,8 +490,40 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/schedules/availability?facilityId=1&from=2025-09-30T00:00:00&to=2025-10-03T23:59:59&page=0&size=10"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/schedules/availability?facilityId=1&from=2025-09-30T00:00:00&to=2025-10-03T23:59:59&page=0&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "schedules",
+            "availability"
+          ],
+          "query": [
+            {
+              "key": "facilityId",
+              "value": "1"
+            },
+            {
+              "key": "from",
+              "value": "2025-09-30T00:00:00"
+            },
+            {
+              "key": "to",
+              "value": "2025-10-03T23:59:59"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "Agendamento - Criar appointment",
@@ -83,12 +539,21 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/appointments",
         "body": {
           "mode": "raw",
           "raw": "{\"patientId\": 1, \"facilityId\": 1, \"professionalId\": 1, \"scheduleSlotId\": 1, \"triageTicketId\": 1}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/appointments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "appointments"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Histórico - Criar record",
@@ -104,12 +569,21 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/records",
         "body": {
           "mode": "raw",
           "raw": "{\"patientId\": 1, \"appointmentId\": 1, \"type\": \"CONSULTA\", \"content\": {\"diagnosis\": \"Gripe\", \"prescription\": \"Hidratar-se\"}}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records"
+          ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Histórico - Listar (paginação)",
@@ -121,8 +595,39 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/records?patientId=1&page=0&size=10"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/records?patientId=1&page=0&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records"
+          ],
+          "query": [
+            {
+              "key": "patientId",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
     }
   ],
   "variable": [
