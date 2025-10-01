@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "SUSFast",
+    "_postman_id": "susfast-collection-001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"patient\", \"password\": \"123456\"}"
+        }
+      }
+    },
+    {
+      "name": "Triagem - Criar ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/triage/tickets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"patientId\": 1, \"preferredFacilityId\": 1, \"symptoms\": {\"chestPain\": false, \"shortnessOfBreath\": false, \"fever\": 38.5, \"pregnant\": false, \"age\": 24, \"comorbidities\": [\"diabetes\"], \"headache\": true}}"
+        }
+      }
+    },
+    {
+      "name": "Fila - Listar (paginação)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/queue?facilityId=1&status=WAITING&page=0&size=10"
+      }
+    },
+    {
+      "name": "Agenda - Disponibilidade (paginação)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/schedules/availability?facilityId=1&from=2025-09-30T00:00:00&to=2025-10-03T23:59:59&page=0&size=10"
+      }
+    },
+    {
+      "name": "Agendamento - Criar appointment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"patientId\": 1, \"facilityId\": 1, \"professionalId\": 1, \"scheduleSlotId\": 1, \"triageTicketId\": 1}"
+        }
+      }
+    },
+    {
+      "name": "Histórico - Criar record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"patientId\": 1, \"appointmentId\": 1, \"type\": \"CONSULTA\", \"content\": {\"diagnosis\": \"Gripe\", \"prescription\": \"Hidratar-se\"}}"
+        }
+      }
+    },
+    {
+      "name": "Histórico - Listar (paginação)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/records?patientId=1&page=0&size=10"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
